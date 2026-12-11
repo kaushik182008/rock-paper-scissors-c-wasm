@@ -2,6 +2,7 @@
 
 **Live web demo:** https://kaushik182008.github.io/
 **Full C project page (algorithm, flowchart, source, sample output):** https://kaushik182008.github.io/c-project/
+**Direct link to the C source file:** https://github.com/kaushik182008/rock-paper-scissors-c-wasm/blob/main/rps_game.c
 
 ![Game demo](screenshots/game.jpg)
 
