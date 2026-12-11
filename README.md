@@ -21,6 +21,8 @@ program is `rps_game.c` in this repository.
 `rps_game.c` is a single-file console program written in C. Compile it with any
 C compiler:
 
+![Complete C source code on the project page](screenshots/c-source.jpg)
+
 ```bash
 gcc rps_game.c -o rps_game
 ./rps_game        # Windows: rps_game.exe
