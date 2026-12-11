@@ -1,0 +1,17 @@
+# Build artifacts
+rps
+rps.exe
+*.o
+*.wasm
+*.out
+a.out
+
+# Game save data (runtime)
+rps_save.dat
+rps_data.dat
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+*.swp

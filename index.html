@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors - C Edition</title>
+    <link rel="stylesheet" href="lovable_rps/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Rock Paper Scissors</h1>
+        
+        <div class="game-status">
+            <div class="status-text" id="status">Make your choice</div>
+        </div>
+        
+        <div class="choices" id="choices">
+            <button class="choice-btn rock" data-choice="rock" aria-label="Rock">Rock</button>
+            <button class="choice-btn paper" data-choice="paper" aria-label="Paper">Paper</button>
+            <button class="choice-btn scissors" data-choice="scissors" aria-label="Scissors">Scissors</button>
+        </div>
+        
+        <div class="result" id="result">
+            <div class="result-message" id="result-message">Make your choice above</div>
+        </div>
+        
+        <div class="score-board">
+            <div class="score-item">
+                <div class="score-value" id="player-score">0</div>
+                <div class="score-label">You</div>
+            </div>
+            <div class="score-item">
+                <div class="score-value" id="computer-score">0</div>
+                <div class="score-label">Computer</div>
+            </div>
+            <div class="score-item">
+                <div class="score-value" id="draws">0</div>
+                <div class="score-label">Draws</div>
+            </div>
+        </div>
+        
+        <div class="history">
+            <div class="history-title">Game History</div>
+            <div class="history-list" id="history-list">
+                <!-- History will be populated by JS -->
+            </div>
+        </div>
+        
+        <button class="menu-btn" id="menu-btn">Play Again</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
