@@ -9,6 +9,7 @@ a.out
 # Game save data (runtime)
 rps_save.dat
 rps_data.dat
+rps_records.txt
 
 # OS / editor
 .DS_Store

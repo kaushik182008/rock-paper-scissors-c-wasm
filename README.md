@@ -1,93 +1,121 @@
-# Rock Paper Scissors Game (C + WebAssembly)
+# Rock Paper Scissors Game — C Programming Project
 
-Rock Paper Scissors game converted from a Lovable prototype to **pure C**,
-compiled to **WebAssembly (WASM)** for browser execution while keeping the
-original UI/UX (same colors, layout, animations and buttons).
+**Live web demo:** https://kaushik182008.github.io/
+**Full C project page (algorithm, flowchart, source, sample output):** https://kaushik182008.github.io/c-project/
 
-- Lovable prototype: `aa4287c0-06c6-402a-820f-6f97d4113035`
-- C source: `game.c`
-- Web UI: `index.html` + `lovable_rps/style.css` + `script.js`
+![Game demo](screenshots/game.jpg)
 
-## Features
+![C project page](screenshots/c-project.jpg)
 
-- Rock / Paper / Scissors gameplay against the computer
-- Random computer choice via `srand()` / `rand()`
-- Score tracking: player wins, computer wins, draws
-- Game history (last 10 games), stored in structures and arrays
-- Save / load game state to a file (`rps_save.dat`)
-- Input validation for all player choices
-- Full Instruction Sheet #1 compliance:
-  structures, variables, operators, conditional statements, loops,
-  functions, arrays, strings and file handling in C
+This repository contains the complete C source code for the project
+**Rock Paper Scissors Game** (C Programming, Project No. 12).
 
-## Project structure
+The web app is a visual demonstration of the same game rules. The graded
+program is `rps_game.c` in this repository.
 
-```
-.
-├── game.c              # Complete C game logic (compiled to WASM)
-├── index.html          # Web interface (Lovable clone UI)
-├── lovable_rps/
-│   └── style.css       # Styling matching the Lovable prototype
-├── script.js           # JavaScript <-> WASM glue and UI logic
-└── README.md
-```
+---
 
-## Build (C -> WebAssembly)
+## The C program
 
-Install the [Emscripten SDK](https://emscripten.org/docs/getting_started/downloads.html), then:
+`rps_game.c` is a single-file console program written in C. Compile it with any
+C compiler:
 
 ```bash
-emcc game.c -o index.html \
-    -s WASM=1 \
-    -s EXPORTED_FUNCTIONS='["_init_game", "_play_round", "_save_game", "_load_game"]'
-```
-
-## Run
-
-Serve the folder over HTTP (WASM does not load from `file://`):
-
-```bash
-python -m http.server 8000
-```
-
-Then open <http://localhost:8000>.
-
-## Compile & run as a plain C program (no browser)
-
-```bash
-gcc game.c -o rps
-./rps
+gcc rps_game.c -o rps_game
+./rps_game        # Windows: rps_game.exe
 ```
 
 ### Menu
 
 ```
-1. Play Round
-2. View Statistics
-3. View History
-4. Reset Game
-5. Quit (save and exit)
+---------------- MAIN MENU ----------------
+ 1. Play Game
+ 2. View Score
+ 3. View Game History
+ 4. Restart (Reset Score)
+ 5. How to Play
+ 6. Exit
+-------------------------------------------
 ```
 
-### Game rules
+### What it does
+
+- The player enters their name.
+- The computer picks Rock, Paper or Scissors at random with `rand()`.
+- The winner of each round is decided by the standard rules.
+- The score board tracks player wins, computer wins and draws.
+- Every round is appended to `rps_records.txt` using file handling.
+- Option 3 reads the file back and shows the complete game history.
+- Option 4 resets the score.
+- Option 6 prints a final summary and the overall winner.
+- Invalid menu options and invalid moves are handled safely.
+
+### C concepts covered
+
+| Concept | Where it is used |
+|---------|------------------|
+| Structures | `struct GameRecord`, `struct Score` |
+| Arrays | Session history array of structures |
+| Functions | `displayMenu`, `readNumber`, `playGame`, `determineWinner`, `displayScore`, `saveGameRecord`, `showGameHistory`, `askPlayAgain`, `showSessionSummary` |
+| Loops | `while` main menu loop, `do...while` play-again loop, `for` history loops |
+| Conditional statements | `if / else if / else`, `switch` menu handling |
+| Operators | Arithmetic, relational, logical and assignment operators |
+| Strings | Player name and move names, `strcmp`, `strcpy`, input handling |
+| File handling | `fopen`, `fprintf`, `fscanf`, `fclose` with `rps_records.txt` |
+| Random numbers | `srand(time(NULL))` and `rand()` |
+
+---
+
+## Web demonstration
+
+The live site is a React/TypeScript demo that matches the game rules and the
+project documentation. It has two pages:
+
+| Page | URL |
+|------|-----|
+| Play the game | https://kaushik182008.github.io/ |
+| C project documentation | https://kaushik182008.github.io/c-project/ |
+
+The C project page contains:
+
+- A. Project title and introduction
+- B. Problem statement and objectives
+- C. Algorithm
+- D. Flowchart
+- E. Complete C source code (`rps_game.c`, with a download button)
+- F. Sample input and output (three test cases)
+- G. Result and conclusion
+
+The source of the website is in the companion repository:
+https://github.com/kaushik182008/kaushik182008.github.io
+
+### Run the website locally
+
+```bash
+git clone https://github.com/kaushik182008/kaushik182008.github.io
+cd kaushik182008.github.io
+python -m http.server 8000
+```
+
+Then open http://localhost:8000/.
+
+---
+
+## Repository contents
+
+```
+.
+├── rps_game.c     # Complete C source code
+├── README.md      # This file
+└── screenshots/   # Screenshots of the live game and C project page
+```
+
+## Game rules
 
 - Rock beats Scissors
 - Scissors beats Paper
 - Paper beats Rock
-- Same choice = Draw
-
-## Testing
-
-| Test | Status |
-|------|--------|
-| C code compiles with no errors | ✅ |
-| Game initialization | ✅ |
-| R/P/S round playable | ✅ |
-| Win / loss / draw determination | ✅ |
-| Score tracking | ✅ |
-| History save & load | ✅ |
-| Input validation | ✅ |
-| Save / quit / restart cycle | ✅ |
+- Same choices = Draw
 
 ## License
 
